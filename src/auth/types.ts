@@ -11,6 +11,8 @@ export type Role = 'admin' | 'manager' | 'user'
 export type Permission =
   | 'dashboard:view'
   | 'arrivals:view'
+  | 'dispatch:view'
+  | 'dispatch:manage'
   | 'analytics:view'
   | 'users:view'
   | 'users:manage'
