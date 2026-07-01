@@ -13,6 +13,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { to: '/dashboard', label: 'Dashboard', permission: 'dashboard:view' },
   { to: '/arrivals', label: 'Arrival Board', permission: 'arrivals:view' },
+  { to: '/dispatch', label: 'Task Dispatch', permission: 'dispatch:view' },
   { to: '/analytics', label: 'Analytics', permission: 'analytics:view' },
   { to: '/admin', label: 'Admin', permission: 'users:manage' },
 ]

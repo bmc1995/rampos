@@ -758,3 +758,262 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Task dispatch (Module 2) ---------- */
+.dispatch-page {
+  max-width: 1320px;
+}
+.dispatch-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dispatch-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Crew-on-shift strip */
+.crew-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.crew-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+}
+.crew-name {
+  font-weight: 600;
+  color: var(--text-h);
+}
+.crew-load {
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+/* Three-column dispatch board */
+.dispatch-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.dispatch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Task card */
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.task-card--urgent {
+  border-left-color: var(--urgent);
+}
+.task-card--warn {
+  border-left-color: var(--warn);
+}
+.task-card--ok {
+  border-left-color: var(--ok);
+}
+.task-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.task-id {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.task-tail {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-h);
+  letter-spacing: 0.02em;
+}
+.task-type {
+  margin: 0;
+  font-size: 0.82rem;
+}
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+.task-pos {
+  color: var(--text-h);
+  font-weight: 600;
+}
+.task-block {
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Requested services */
+.svc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.svc-chip {
+  font-size: 0.8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  color: var(--text-h);
+}
+.svc-detail {
+  color: var(--text);
+}
+.task-instructions {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+/* Card footer: assignment + actions */
+.task-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.task-assignee {
+  font-size: 0.8rem;
+  color: var(--text-h);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.task-waiting,
+.task-reqby {
+  font-size: 0.78rem;
+}
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.crew-select {
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+/* New request form */
+.new-request {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.nr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.new-request .field input,
+.new-request .field select,
+.new-request .field textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+.new-request .field textarea {
+  resize: vertical;
+}
+.nr-services {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nr-services legend {
+  font-size: 0.82rem;
+  color: var(--text);
+  padding: 0 6px;
+}
+.nr-service-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.nr-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-h);
+}
+.nr-fuel-detail {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+.nr-vip {
+  font-weight: 600;
+}
+.nr-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 1080px) {
+  .dispatch-cols {
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,15 +8,25 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   admin: [
     'dashboard:view',
     'arrivals:view',
+    'dispatch:view',
+    'dispatch:manage',
     'analytics:view',
     'users:view',
     'users:manage',
     'settings:manage',
   ],
-  manager: ['dashboard:view', 'arrivals:view', 'analytics:view', 'users:view'],
-  // The arrival board is the ramp crew's command center, so line-level users
-  // (LSTs) get it too.
-  user: ['dashboard:view', 'arrivals:view'],
+  manager: [
+    'dashboard:view',
+    'arrivals:view',
+    'dispatch:view',
+    // Supervisors dispatch work: assign crew and raise service requests.
+    'dispatch:manage',
+    'analytics:view',
+    'users:view',
+  ],
+  // LSTs live on the arrival board and the dispatch queue — they view and work
+  // tasks (accept/start/complete) but can't assign others or raise requests.
+  user: ['dashboard:view', 'arrivals:view', 'dispatch:view'],
 }
 
 /** All permissions granted to a role. */
