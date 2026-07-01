@@ -1,0 +1,51 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import './App.css'
+import { AuthProvider } from './auth/AuthProvider'
+import { ProtectedRoute } from './components/ProtectedRoute'
+import { Layout } from './components/Layout'
+import { Login } from './pages/Login'
+import { Callback } from './pages/Callback'
+import { Dashboard } from './pages/Dashboard'
+import { Analytics } from './pages/Analytics'
+import { AdminDashboard } from './pages/AdminDashboard'
+import { Unauthorized } from './pages/Unauthorized'
+import { NotFound } from './pages/NotFound'
+
+function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Public */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/callback" element={<Callback />} />
+          <Route path="/unauthorized" element={<Unauthorized />} />
+
+          {/* Authenticated app shell */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<Layout />}>
+              <Route index element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+
+              {/* Requires the analytics:view permission */}
+              <Route
+                element={<ProtectedRoute permissions={['analytics:view']} />}
+              >
+                <Route path="/analytics" element={<Analytics />} />
+              </Route>
+
+              {/* Admin-only area */}
+              <Route element={<ProtectedRoute roles={['admin']} />}>
+                <Route path="/admin" element={<AdminDashboard />} />
+              </Route>
+            </Route>
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}
+
+export default App
