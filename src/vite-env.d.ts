@@ -1,6 +1,12 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
+  /**
+   * Base URL of the separate backend API project (flights, customers, weather).
+   * Unset until that project exists — the arrivals client falls back to
+   * placeholder data. See `src/arrivals/arrivalsClient.ts`.
+   */
+  readonly VITE_API_BASE_URL?: string
   /** OIDC issuer URL (e.g. https://tenant.auth0.com). Setting this enables SSO. */
   readonly VITE_OIDC_ISSUER?: string
   /** Public OAuth2/OIDC client id. Required alongside the issuer to enable SSO. */
