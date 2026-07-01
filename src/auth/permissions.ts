@@ -7,13 +7,16 @@ import type { Permission, Role } from './types'
 const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   admin: [
     'dashboard:view',
+    'arrivals:view',
     'analytics:view',
     'users:view',
     'users:manage',
     'settings:manage',
   ],
-  manager: ['dashboard:view', 'analytics:view', 'users:view'],
-  user: ['dashboard:view'],
+  manager: ['dashboard:view', 'arrivals:view', 'analytics:view', 'users:view'],
+  // The arrival board is the ramp crew's command center, so line-level users
+  // (LSTs) get it too.
+  user: ['dashboard:view', 'arrivals:view'],
 }
 
 /** All permissions granted to a role. */
