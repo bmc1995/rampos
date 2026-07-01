@@ -6,6 +6,7 @@ import { Layout } from './components/Layout'
 import { Login } from './pages/Login'
 import { Callback } from './pages/Callback'
 import { Dashboard } from './pages/Dashboard'
+import { ArrivalBoard } from './pages/ArrivalBoard'
 import { Analytics } from './pages/Analytics'
 import { AdminDashboard } from './pages/AdminDashboard'
 import { Unauthorized } from './pages/Unauthorized'
@@ -26,6 +27,13 @@ function App() {
             <Route element={<Layout />}>
               <Route index element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<Dashboard />} />
+
+              {/* Live arrival board — requires the arrivals:view permission */}
+              <Route
+                element={<ProtectedRoute permissions={['arrivals:view']} />}
+              >
+                <Route path="/arrivals" element={<ArrivalBoard />} />
+              </Route>
 
               {/* Requires the analytics:view permission */}
               <Route
