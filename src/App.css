@@ -1801,3 +1801,272 @@
   color: var(--urgent);
 }
 
+/* ---------- Damage reporting & safety (Module 5) ---------- */
+.safety-page {
+  max-width: 1100px;
+}
+.safety-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Aircraft diagram (shared: interactive form + read-only records) */
+.aircraft-diagram {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+}
+.aircraft-diagram .zone {
+  fill: var(--surface-2);
+  stroke: var(--border);
+  stroke-width: 1.5;
+  transition: fill 0.12s, stroke 0.12s;
+}
+.aircraft-diagram.is-interactive .zone {
+  cursor: pointer;
+}
+.aircraft-diagram.is-interactive .zone:hover {
+  fill: var(--accent-bg);
+  stroke: var(--accent);
+}
+.aircraft-diagram.is-interactive .zone:focus-visible {
+  outline: none;
+}
+.aircraft-diagram.is-interactive .zone:focus-visible > * {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.aircraft-diagram .zone.is-selected {
+  fill: var(--accent-bg);
+  stroke: var(--accent);
+}
+.aircraft-diagram .zone.zone--muted.is-selected {
+  fill: var(--surface-2);
+  stroke: var(--text);
+}
+.aircraft-diagram .zone.zone--warn.is-selected {
+  fill: var(--warn-bg);
+  stroke: var(--warn);
+}
+.aircraft-diagram .zone.zone--urgent.is-selected {
+  fill: var(--urgent-bg);
+  stroke: var(--urgent);
+}
+
+/* Damage tab */
+.damage-panel,
+.incident-panel,
+.equipment-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.damage-panel-actions {
+  display: flex;
+}
+
+/* Damage form */
+.damage-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.damage-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.damage-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 20px;
+  align-items: start;
+}
+.damage-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.damage-form .field select,
+.damage-form .field textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+.damage-form .field textarea {
+  resize: vertical;
+}
+.damage-zones,
+.damage-severity {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.damage-zones legend,
+.damage-severity legend {
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.zone-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.zone-chip {
+  font: inherit;
+  cursor: pointer;
+}
+.zone-chip.selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+.damage-form-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+.damage-diagram-caption {
+  margin: 0;
+  font-size: 0.75rem;
+}
+.damage-photo-hint {
+  margin: 0;
+}
+
+/* Damage log cards */
+.damage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.damage-card {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.damage-card-diagram {
+  display: flex;
+  justify-content: center;
+}
+.damage-card-diagram .aircraft-diagram {
+  max-width: 96px;
+}
+.damage-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.damage-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.damage-zones-line {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 0.9rem;
+}
+.damage-desc {
+  margin: 0;
+}
+.damage-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+.damage-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Incident fields */
+.incident-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.incident-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.incident-fields dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+.incident-fields dd {
+  margin: 2px 0 0;
+  color: var(--text-h);
+  font-size: 0.88rem;
+}
+
+/* Equipment inspection cards */
+.equip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-left: 4px solid var(--border);
+}
+.equip-card--ok {
+  border-left-color: var(--ok);
+}
+.equip-card--warn {
+  border-left-color: var(--warn);
+}
+.equip-card--urgent {
+  border-left-color: var(--urgent);
+}
+.equip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.equip-id {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.equip-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-h);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 720px) {
+  .damage-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .damage-form-diagram {
+    order: -1;
+  }
+}
