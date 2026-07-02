@@ -9,6 +9,7 @@ import { Dashboard } from './pages/Dashboard'
 import { ArrivalBoard } from './pages/ArrivalBoard'
 import { TaskDispatch } from './pages/TaskDispatch'
 import { Fueling } from './pages/Fueling'
+import { Ramp } from './pages/Ramp'
 import { Analytics } from './pages/Analytics'
 import { AdminDashboard } from './pages/AdminDashboard'
 import { Unauthorized } from './pages/Unauthorized'
@@ -49,6 +50,11 @@ function App() {
                 element={<ProtectedRoute permissions={['fueling:view']} />}
               >
                 <Route path="/fueling" element={<Fueling />} />
+              </Route>
+
+              {/* Aircraft movement & ramp management — requires ramp:view */}
+              <Route element={<ProtectedRoute permissions={['ramp:view']} />}>
+                <Route path="/ramp" element={<Ramp />} />
               </Route>
 
               {/* Requires the analytics:view permission */}
