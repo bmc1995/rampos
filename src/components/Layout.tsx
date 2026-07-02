@@ -16,6 +16,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/dispatch', label: 'Task Dispatch', permission: 'dispatch:view' },
   { to: '/fueling', label: 'Fueling', permission: 'fueling:view' },
   { to: '/ramp', label: 'Ramp', permission: 'ramp:view' },
+  { to: '/safety', label: 'Safety', permission: 'safety:view' },
   { to: '/analytics', label: 'Analytics', permission: 'analytics:view' },
   { to: '/admin', label: 'Admin', permission: 'users:manage' },
 ]

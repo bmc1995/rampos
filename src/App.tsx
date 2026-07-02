@@ -10,6 +10,7 @@ import { ArrivalBoard } from './pages/ArrivalBoard'
 import { TaskDispatch } from './pages/TaskDispatch'
 import { Fueling } from './pages/Fueling'
 import { Ramp } from './pages/Ramp'
+import { Safety } from './pages/Safety'
 import { Analytics } from './pages/Analytics'
 import { AdminDashboard } from './pages/AdminDashboard'
 import { Unauthorized } from './pages/Unauthorized'
@@ -55,6 +56,11 @@ function App() {
               {/* Aircraft movement & ramp management — requires ramp:view */}
               <Route element={<ProtectedRoute permissions={['ramp:view']} />}>
                 <Route path="/ramp" element={<Ramp />} />
+              </Route>
+
+              {/* Damage reporting & safety — requires safety:view */}
+              <Route element={<ProtectedRoute permissions={['safety:view']} />}>
+                <Route path="/safety" element={<Safety />} />
               </Route>
 
               {/* Requires the analytics:view permission */}
