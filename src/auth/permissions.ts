@@ -10,6 +10,12 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'arrivals:view',
     'dispatch:view',
     'dispatch:manage',
+    'fueling:view',
+    'fueling:manage',
+    'ramp:view',
+    'ramp:manage',
+    'safety:view',
+    'safety:manage',
     'analytics:view',
     'users:view',
     'users:manage',
@@ -21,12 +27,36 @@ const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     'dispatch:view',
     // Supervisors dispatch work: assign crew and raise service requests.
     'dispatch:manage',
+    'fueling:view',
+    // Supervisors own QC sign-off, incident reports, and inventory oversight.
+    'fueling:manage',
+    'ramp:view',
+    // Supervisors reposition aircraft, assign wingwalkers, and own the
+    // shift-handoff snapshot (generate + acknowledge).
+    'ramp:manage',
+    'safety:view',
+    // Supervisors sign off on incidents and release out-of-service lockouts.
+    'safety:manage',
     'analytics:view',
     'users:view',
   ],
   // LSTs live on the arrival board and the dispatch queue — they view and work
   // tasks (accept/start/complete) but can't assign others or raise requests.
-  user: ['dashboard:view', 'arrivals:view', 'dispatch:view'],
+  // They perform the fueling workflow (fueling:view) but not QC/inventory
+  // management, which is a supervisor responsibility (fueling:manage).
+  // On the ramp they read the map and execute tows (ramp:view) but can't
+  // reposition aircraft or run the shift handoff (ramp:manage).
+  // On safety they document pre-existing damage, report incidents, and run
+  // pre-shift equipment inspections (safety:view) but can't sign off incidents
+  // or release out-of-service lockouts (safety:manage).
+  user: [
+    'dashboard:view',
+    'arrivals:view',
+    'dispatch:view',
+    'fueling:view',
+    'ramp:view',
+    'safety:view',
+  ],
 }
 
 /** All permissions granted to a role. */
