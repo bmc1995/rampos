@@ -1524,3 +1524,280 @@
     flex: 0 0 auto;
   }
 }
+
+/* ---------- Ramp management (Module 4) ---------- */
+.ramp-page {
+  max-width: 1200px;
+}
+.ramp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Bird's-eye ramp map */
+.ramp-map {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ramp-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.zone-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+.stand-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.stand {
+  font: inherit;
+  text-align: left;
+  flex: 1 1 150px;
+  max-width: 220px;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text-h);
+  cursor: pointer;
+}
+.stand:disabled {
+  cursor: default;
+}
+.stand--ok {
+  border-left-color: var(--ok);
+}
+.stand--warn {
+  border-left-color: var(--warn);
+}
+.stand--urgent {
+  border-left-color: var(--urgent);
+  background: var(--urgent-bg);
+}
+.stand--selected {
+  border-color: var(--accent);
+  border-left-color: var(--accent);
+  background: var(--accent-bg);
+}
+.stand--free {
+  border-style: dashed;
+  background: transparent;
+  justify-content: space-between;
+}
+.stand--target {
+  border-color: var(--ok);
+}
+.stand--target:hover {
+  background: var(--ok-bg);
+}
+.stand--blocked {
+  opacity: 0.55;
+}
+.stand-id {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+.gpu-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.stand-tail {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.stand-type {
+  font-size: 0.75rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stand-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+.stand-free-label {
+  font-size: 0.78rem;
+  color: var(--text);
+}
+.ramp-corridor {
+  border: 1px dashed var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+.legend-swatch--ok {
+  background: var(--ok);
+}
+.legend-swatch--warn {
+  background: var(--warn);
+}
+.legend-swatch--urgent {
+  background: var(--urgent);
+}
+.legend-swatch--free {
+  border-style: dashed;
+  background: transparent;
+}
+
+/* Tow log (cards reuse the dispatch task-card family) */
+.tow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tow-route {
+  font-size: 0.82rem;
+}
+.tow-times {
+  font-size: 0.78rem;
+  margin: 0;
+}
+
+/* Hangar board (occupancy bars reuse the tank-bar family) */
+.hangar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.hangar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hangar-slots {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hangar-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+.hangar-slot-id {
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  width: 44px;
+  flex-shrink: 0;
+}
+.slot-tail {
+  font-weight: 600;
+  color: var(--text-h);
+}
+.slot-open {
+  color: var(--text);
+  font-style: italic;
+}
+.hangar-slot .muted {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+/* Shift handoff */
+.handoff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.handoff-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.handoff-head .muted {
+  margin: 0;
+}
+.handoff-stats {
+  margin-top: 14px;
+}
+.handoff-actions {
+  margin-top: 14px;
+}
+.handoff-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  margin: 14px 0 6px;
+}
+.handoff-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+  color: var(--text-h);
+}
+.handoff-lines--urgent {
+  color: var(--urgent);
+}
+
