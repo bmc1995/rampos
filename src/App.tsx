@@ -8,6 +8,7 @@ import { Callback } from './pages/Callback'
 import { Dashboard } from './pages/Dashboard'
 import { ArrivalBoard } from './pages/ArrivalBoard'
 import { TaskDispatch } from './pages/TaskDispatch'
+import { Fueling } from './pages/Fueling'
 import { Analytics } from './pages/Analytics'
 import { AdminDashboard } from './pages/AdminDashboard'
 import { Unauthorized } from './pages/Unauthorized'
@@ -41,6 +42,13 @@ function App() {
                 element={<ProtectedRoute permissions={['dispatch:view']} />}
               >
                 <Route path="/dispatch" element={<TaskDispatch />} />
+              </Route>
+
+              {/* Fueling workflow & QC — requires the fueling:view permission */}
+              <Route
+                element={<ProtectedRoute permissions={['fueling:view']} />}
+              >
+                <Route path="/fueling" element={<Fueling />} />
               </Route>
 
               {/* Requires the analytics:view permission */}
